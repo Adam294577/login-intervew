@@ -17,8 +17,9 @@
  * 讓 EP 元件(按鈕、輸入框、Select、Checkbox…)主色改為設計稿靛紫、圓角更柔和。
  */
 :root {
-  --el-color-primary: #6366f1;
-  --el-color-primary-dark-2: #4f46e5;
+  /* indigo-600,對齊 Figma 的 bg-indigo-600 按鈕 */
+  --el-color-primary: #4f46e5;
+  --el-color-primary-dark-2: #4338ca; /* indigo-700 */
   --el-color-primary-light-3: #818cf8;
   --el-color-primary-light-5: #a5b4fc;
   --el-color-primary-light-7: #c7d2fe;
@@ -27,12 +28,32 @@
 
   /* 圓角逼近 Figma 的 rounded-lg(8px) */
   --el-border-radius-base: 8px;
+
+  /* 大尺寸元件加高到 48px,讓搜尋框 / 新增鈕貼近 Figma 的 py-3 觀感 */
+  --el-component-size-large: 48px;
 }
 
-/* 搜尋框 / 大尺寸輸入加高,貼近 Figma 的 py-3 觀感 */
+/* primary 按鈕 hover/active 加深,對齊 Figma 的 hover:bg-indigo-700 */
+.el-button--primary {
+  --el-button-hover-bg-color: #4338ca; /* indigo-700 */
+  --el-button-hover-border-color: #4338ca;
+  --el-button-active-bg-color: #3730a3; /* indigo-800 */
+  --el-button-active-border-color: #3730a3;
+}
+
+/* 搜尋框 / 新增鈕:圓角與字級貼近 Figma(input 文字 16px) */
 .el-input--large .el-input__wrapper {
-  padding: 4px 14px;
   border-radius: 8px;
+}
+
+.el-input--large .el-input__inner {
+  font-size: 16px;
+}
+
+.el-button--large {
+  font-size: 16px;
+  /* EP 預設大尺寸按鈕只有 40px,加高到 48px 對齊 Figma 的 py-3、並與搜尋框等高 */
+  --el-button-size: 48px;
 }
 
 html,

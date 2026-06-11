@@ -4,16 +4,12 @@ defineProps<{
   label: string
   /** 數值 */
   value: number
-  /** 數值文字顏色(Tailwind class),預設深灰 */
-  accent?: string
 }>()
 </script>
 
 <template>
-  <div class="rounded-xl border border-gray-100 bg-white p-5 shadow-sm">
-    <p class="text-sm text-gray-400">{{ label }}</p>
-    <p class="mt-2 text-3xl font-bold" :class="accent ?? 'text-gray-800'">
-      {{ value }}
-    </p>
+  <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+    <p class="mb-1 text-md text-gray-600">{{ label }}</p>
+    <p class="text-base text-gray-900">{{ value }}</p>
   </div>
 </template>

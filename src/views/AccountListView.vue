@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { Plus, Search } from '@element-plus/icons-vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
+import { Plus, Search, Users } from '@lucide/vue'
 import AppHeader from '@/components/layout/AppHeader.vue'
 import StatCard from '@/components/account/StatCard.vue'
 import AccountCard from '@/components/account/AccountCard.vue'
@@ -87,31 +87,39 @@ onMounted(() => store.fetchList())
 </script>
 
 <template>
-  <div class="min-h-screen bg-slate-50">
+  <div class="min-h-screen bg-gray-50">
     <AppHeader @logout="handleLogout" />
 
-    <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+    <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <!-- 搜尋 + 新增 -->
-      <div class="mb-6 flex flex-col gap-3 sm:flex-row">
+      <div class="mb-6 flex flex-col gap-4 sm:flex-row">
         <el-input
           v-model="searchInput"
-          :prefix-icon="Search"
           size="large"
           clearable
-          placeholder="搜尋帳號(姓名、郵件、角色)..."
+          placeholder="搜尋帳號（姓名、郵件、角色）..."
           class="flex-1"
-        />
-        <el-button type="primary" size="large" @click="openCreate">
-          <el-icon class="mr-1"><Plus /></el-icon>
+        >
+          <template #prefix>
+            <Search class="h-5 w-5 text-gray-400" />
+          </template>
+        </el-input>
+        <el-button
+          type="primary"
+          size="large"
+          class="w-full sm:w-auto"
+          @click="openCreate"
+        >
+          <Plus class="mr-1 h-5 w-5" />
           新增帳號
         </el-button>
       </div>
 
       <!-- 統計卡 -->
-      <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <StatCard label="總帳號數" :value="store.total" accent="text-gray-800" />
-        <StatCard label="啟用中" :value="store.activeCount" accent="text-green-600" />
-        <StatCard label="已停用" :value="store.inactiveCount" accent="text-gray-400" />
+      <div class="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <StatCard label="總帳號數" :value="store.total" />
+        <StatCard label="啟用中" :value="store.activeCount" />
+        <StatCard label="已停用" :value="store.inactiveCount" />
       </div>
 
       <!-- 載入中 -->
@@ -119,22 +127,37 @@ onMounted(() => store.fetchList())
         v-if="store.loading"
         v-loading="true"
         element-loading-text="載入中..."
-        class="min-h-[240px] rounded-xl"
+        class="min-h-[240px] rounded-lg"
       />
 
       <!-- 載入失敗 -->
-      <el-empty v-else-if="store.error" :description="store.error">
+      <div
+        v-else-if="store.error"
+        class="flex flex-col items-center justify-center rounded-lg border border-gray-200 bg-white px-6 py-16 text-center shadow-sm"
+      >
+        <Users class="mb-4 h-14 w-14 text-gray-300" />
+        <p class="font-semibold text-gray-900">載入失敗</p>
+        <p class="mt-1 mb-4 text-sm text-gray-500">{{ store.error }}</p>
         <el-button type="primary" @click="store.fetchList()">重新載入</el-button>
-      </el-empty>
+      </div>
 
       <!-- 空資料 -->
-      <el-empty
+      <div
         v-else-if="!store.filteredList.length"
-        :description="store.keyword ? '沒有符合的帳號' : '尚無帳號資料'"
-      />
+        class="flex flex-col items-center justify-center rounded-lg border border-gray-200 bg-white px-6 py-16 text-center shadow-sm"
+      >
+        <Users class="mb-4 h-14 w-14 text-gray-300" />
+        <p class="font-semibold text-gray-900">找不到帳號</p>
+        <p class="mt-1 text-sm text-gray-500">
+          {{ store.keyword ? '沒有符合搜尋條件的帳號' : '目前還沒有任何帳號' }}
+        </p>
+      </div>
 
       <!-- 帳號卡片網格 -->
-      <div v-else class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div
+        v-else
+        class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
+      >
         <AccountCard
           v-for="account in store.filteredList"
           :key="account.id"

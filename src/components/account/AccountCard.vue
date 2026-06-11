@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Calendar, Delete, EditPen, Message, User } from '@element-plus/icons-vue'
+import { Calendar, Mail, SquarePen, Trash2, User } from '@lucide/vue'
 import {
   AccountStatus,
   ROLE_LABEL,
@@ -33,57 +33,57 @@ const dateText = computed(() => {
 
 <template>
   <div
-    class="flex flex-col rounded-xl border border-gray-100 bg-white p-5 shadow-sm transition hover:shadow-md"
+    class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
   >
-    <div class="flex items-start gap-3">
-      <div
-        class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-400 to-violet-500 text-white"
-      >
-        <el-icon :size="22"><User /></el-icon>
-      </div>
-      <div class="min-w-0">
-        <h3 class="truncate font-semibold text-gray-800">
-          {{ account.name }}
-        </h3>
-        <span
-          class="mt-1 inline-block rounded-md px-2.5 py-0.5 text-xs font-medium text-white"
-          :class="isActive ? 'bg-green-500' : 'bg-gray-400'"
+    <div class="mb-4 flex items-start justify-between">
+      <div class="flex items-center gap-3">
+        <div
+          class="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-white"
         >
-          {{ statusLabel }}
-        </span>
+          <User class="h-6 w-6" />
+        </div>
+        <div>
+          <h3 class="text-gray-900">{{ account.name }}</h3>
+          <span
+            class="mt-1 inline-block rounded-full px-2 py-1 text-md text-white"
+            :class="isActive ? 'bg-green-500' : 'bg-gray-400'"
+          >
+            {{ statusLabel }}
+          </span>
+        </div>
       </div>
     </div>
 
-    <div class="mt-4 space-y-2 text-sm text-gray-500">
-      <p class="flex items-center gap-2">
-        <el-icon><Message /></el-icon>
-        <span class="truncate">{{ account.email }}</span>
-      </p>
-      <p class="flex items-center gap-2">
-        <el-icon><User /></el-icon>
+    <div class="mb-4 space-y-3">
+      <div class="flex items-center gap-2 text-gray-600">
+        <Mail class="h-4 w-4 shrink-0" />
+        <span class="break-all">{{ account.email }}</span>
+      </div>
+      <div class="flex items-center gap-2 text-gray-600">
+        <User class="h-4 w-4 shrink-0" />
         <span>{{ roleLabel }}</span>
-      </p>
-      <p v-if="dateText" class="flex items-center gap-2">
-        <el-icon><Calendar /></el-icon>
+      </div>
+      <div v-if="dateText" class="flex items-center gap-2 text-gray-600">
+        <Calendar class="h-4 w-4 shrink-0" />
         <span>{{ dateText }}</span>
-      </p>
+      </div>
     </div>
 
-    <div class="mt-4 grid grid-cols-2 gap-3 border-t border-gray-100 pt-3">
+    <div class="flex gap-2 border-t border-gray-200 pt-4">
       <button
         type="button"
-        class="flex items-center justify-center gap-1 rounded-lg bg-indigo-50 py-2 text-sm font-medium text-brand transition hover:bg-indigo-100"
+        class="flex flex-1 items-center justify-center gap-2 rounded-lg bg-indigo-50 px-4 py-2 text-indigo-600 transition hover:bg-indigo-100"
         @click="emit('edit', account)"
       >
-        <el-icon><EditPen /></el-icon>
+        <SquarePen class="h-4 w-4" />
         編輯
       </button>
       <button
         type="button"
-        class="flex items-center justify-center gap-1 rounded-lg bg-red-50 py-2 text-sm font-medium text-red-500 transition hover:bg-red-100"
+        class="flex flex-1 items-center justify-center gap-2 rounded-lg bg-red-50 px-4 py-2 text-red-600 transition hover:bg-red-100"
         @click="emit('delete', account)"
       >
-        <el-icon><Delete /></el-icon>
+        <Trash2 class="h-4 w-4" />
         刪除
       </button>
     </div>
