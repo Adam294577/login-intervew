@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-/* 設計稿品牌色(靛紫)與語意色,供 Tailwind utility 使用 (e.g. bg-brand) */
+/* 設計稿品牌色(靛紫),供 Tailwind utility 使用 (e.g. bg-brand) */
 @theme {
   --color-brand: #6366f1;
   --color-brand-dark: #4f46e5;
@@ -9,6 +9,30 @@
   --font-sans:
     'Inter', system-ui, -apple-system, 'Segoe UI', 'PingFang TC',
     'Microsoft JhengHei', sans-serif;
+}
+
+/*
+ * Element Plus 主題覆寫。
+ * style.css 在 main.ts 中晚於 element-plus 樣式載入,故此處可蓋過預設值,
+ * 讓 EP 元件(按鈕、輸入框、Select、Checkbox…)主色改為設計稿靛紫、圓角更柔和。
+ */
+:root {
+  --el-color-primary: #6366f1;
+  --el-color-primary-dark-2: #4f46e5;
+  --el-color-primary-light-3: #818cf8;
+  --el-color-primary-light-5: #a5b4fc;
+  --el-color-primary-light-7: #c7d2fe;
+  --el-color-primary-light-8: #e0e7ff;
+  --el-color-primary-light-9: #eef2ff;
+
+  /* 圓角逼近 Figma 的 rounded-lg(8px) */
+  --el-border-radius-base: 8px;
+}
+
+/* 搜尋框 / 大尺寸輸入加高,貼近 Figma 的 py-3 觀感 */
+.el-input--large .el-input__wrapper {
+  padding: 4px 14px;
+  border-radius: 8px;
 }
 
 html,
@@ -21,5 +45,5 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   color: #1f2937;
-  background: #f8fafc;
+  background: #f9fafb;
 }
