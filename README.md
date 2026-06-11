@@ -81,4 +81,4 @@ src/
 ## 備註
 
 - Element Plus 採全量導入以求穩定;正式專案可改用 `unplugin-vue-components` 按需導入以縮小打包體積。
-- 帳號卡片日期欄位依後端回傳的 `createdAt` / `updatedAt` 顯示,若無對應欄位則自動隱藏。
+- 帳號卡片的日期取自後端回傳的 `createdAt` 欄位,格式化為 `YYYY-MM-DD` 顯示。
