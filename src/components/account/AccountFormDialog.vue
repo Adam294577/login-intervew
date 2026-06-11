@@ -73,14 +73,17 @@ async function handleSubmit() {
   <el-dialog
     v-model="visible"
     :title="isEdit ? '編輯帳號' : '新增帳號'"
-    width="min(440px, 92vw)"
+    width="min(448px, 92vw)"
     align-center
+    class="account-form-dialog"
   >
     <el-form
       ref="formRef"
       :model="form"
       :rules="rules"
       label-position="top"
+      size="large"
+      require-asterisk-position="right"
       @submit.prevent="handleSubmit"
     >
       <el-form-item label="姓名" prop="name">
@@ -115,10 +118,24 @@ async function handleSubmit() {
     </el-form>
 
     <template #footer>
-      <el-button @click="visible = false">取消</el-button>
-      <el-button type="primary" :loading="submitting" @click="handleSubmit">
-        {{ isEdit ? '儲存變更' : '新增帳號' }}
-      </el-button>
+      <div class="flex gap-3">
+        <el-button
+          size="large"
+          class="dialog-cancel-btn flex-1"
+          @click="visible = false"
+        >
+          取消
+        </el-button>
+        <el-button
+          type="primary"
+          size="large"
+          class="flex-1"
+          :loading="submitting"
+          @click="handleSubmit"
+        >
+          {{ isEdit ? '儲存變更' : '新增帳號' }}
+        </el-button>
+      </div>
     </template>
   </el-dialog>
 </template>

@@ -56,6 +56,59 @@
   --el-button-size: 48px;
 }
 
+/* el-select 大尺寸 EP 寫死 40px/14px,改成與 el-input 一致(48px/16px) */
+.el-select--large .el-select__wrapper {
+  min-height: 48px;
+  font-size: 16px;
+  border-radius: 8px;
+}
+
+/* 新增 / 編輯帳號對話框:對齊 Figma(max-w-md 448px、rounded-2xl、shadow-2xl、max-h-90vh) */
+.account-form-dialog {
+  --el-dialog-padding-primary: 24px;
+  --el-dialog-title-font-size: 16px; /* 標題縮小,對齊 Figma */
+  --el-form-label-font-size: 16px; /* 表單 label 放大 */
+
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 16px;
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}
+
+/* 標題列底部分隔線:拉到對話框左右邊緣(full-bleed),標題仍保留內距 */
+.account-form-dialog .el-dialog__header {
+  margin: 0 calc(-1 * var(--el-dialog-padding-primary));
+  padding: 0 var(--el-dialog-padding-primary) var(--el-dialog-padding-primary);
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* 標題下方與內容之間留白 */
+.account-form-dialog .el-dialog__body {
+  padding-top: var(--el-dialog-padding-primary);
+}
+
+/* 右上關閉 X:放大、維持內距,並讓 48px 點擊區中心對齊標題垂直中心(padding 24 + 半行高) */
+.account-form-dialog .el-dialog__headerbtn {
+  top: 12px;
+  right: var(--el-dialog-padding-primary);
+  font-size: 22px;
+}
+
+/* footer 兩顆按鈕等寬:移除 EP 相鄰按鈕預設間距(改由 flex gap 控制) */
+.account-form-dialog .el-dialog__footer .el-button + .el-button {
+  margin-left: 0;
+}
+
+/* 取消鈕:灰底(對齊 Figma 的 bg-gray-100) */
+.account-form-dialog .dialog-cancel-btn {
+  --el-button-bg-color: #f3f4f6;
+  --el-button-border-color: #f3f4f6;
+  --el-button-hover-bg-color: #e5e7eb;
+  --el-button-hover-border-color: #e5e7eb;
+  --el-button-text-color: #374151;
+  --el-button-hover-text-color: #374151;
+}
+
 html,
 body,
 #app {
